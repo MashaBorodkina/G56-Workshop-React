@@ -1,8 +1,8 @@
 const Menu = [
-  { logo: "#", name: "Dashboard", link: "#" },
-  { logo: "#", name: "Users", link: "#" },
-  { logo: "#", name: "Tasks", link: "#" },
-  { logo: "#", name: "Settings", link: "#" },
+  { icon: "bar-chart-line", name: "Dashboard", link: "#" },
+  { icon: "people", name: "Users", link: "#" },
+  { icon: "card-checklist", name: "Tasks", link: "#" },
+  { icon: "gear", name: "Settings", link: "#" },
 ];
 
 export default function Sidebar() {
@@ -20,7 +20,8 @@ export default function Sidebar() {
         {Menu.map((item) => (
           <li key={item.name} className="nav-item mb-2">
             <a href={item.link} className="nav-link text-white">
-              {item.name}
+              <i className={`bi bi-${item.icon} me-2`} aria-hidden="true"></i>
+              <span>{item.name}</span>
             </a>
           </li>
         ))}
