@@ -7,16 +7,19 @@ const Menu = [
 
 export default function Sidebar() {
   return (
-    <aside className="bg-secondary text-white p-4" style={{ width: "250px" }}>
+    <aside
+      className="bg-secondary text-white p-4 d-flex flex-column min-vh-100"
+      style={{ width: "250px" }}
+    >
       {/* Logo Section */}
-      <a href="#" className="d-flex align-items-start">
+      <a href="#" className="d-flex align-items-start ps-1">
         <img
           src="/favicon.svg"
           alt="Logo"
-          style={{ width: "40px", height: "40px" }}
+          style={{ width: "30px", height: "30px" }}
         />
       </a>
-      <ul className="nav flex-column mt-4">
+      <ul className="nav flex-column mt-4 mt-lg-5">
         {Menu.map((item) => (
           <li key={item.name} className="nav-item mb-2">
             <a href={item.link} className="nav-link text-white">
@@ -26,6 +29,9 @@ export default function Sidebar() {
           </li>
         ))}
       </ul>
+      <span className="log-out ps-4 pb-5 mt-auto d-flex flex-column">
+        Username<i className="bi bi-box-arrow-right "></i>
+      </span>
     </aside>
   );
 }
