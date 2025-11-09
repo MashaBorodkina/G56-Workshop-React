@@ -79,7 +79,7 @@ export default function TodoForm() {
           Attachments
         </label>
 
-        <div className="input-group bg-light">
+        <div className="input-group bg-light rounded-1">
           <label
             className="input-group-text font-size"
             role="button"
@@ -91,7 +91,7 @@ export default function TodoForm() {
 
           <div
             id="files-status"
-            className="form-control d-flex align-items-center gap-2 p-0"
+            className="form-control d-flex align-items-center gap-2 p-0 rounded-1"
           >
             <span className="flex-grow-1 text-muted border-1 m-2 text-truncate font-size">
               No file chosen
@@ -106,7 +106,7 @@ export default function TodoForm() {
         </div>
       </div>
       <div className="row my-3 mx-0">
-        <input type="text" className="form-control" />
+        <input type="text" className="form-control rounded-1" />
       </div>
 
       <div className="add-todo-btn-wrapper text-end">
