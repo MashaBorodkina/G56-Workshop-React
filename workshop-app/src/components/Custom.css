@@ -1,0 +1,30 @@
+.task-search-width {
+  max-width: 250px;
+}
+
+/* for big */
+@media (min-width: 768px) {
+  .task-search-width {
+    max-width: 350px;
+  }
+}
+
+.todo-form-width {
+  max-width: 300px;
+}
+/* for big */
+@media (min-width: 768px) {
+  .todo-form-width {
+    max-width: 500px;
+  }
+}
+
+.todo-filter-width {
+  max-width: 300px;
+}
+/* for big */
+@media (min-width: 768px) {
+  .todo-filter-width {
+    max-width: 500px;
+  }
+}
