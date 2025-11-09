@@ -1,0 +1,18 @@
+.task-search-width {
+  max-width: 250px;
+}
+
+/* для больших (от md и выше) */
+@media (min-width: 768px) {
+  .task-search-width {
+    max-width: 350px;
+  }
+}
+.todo-form-width {
+  max-width: 300px;
+}
+@media (min-width: 768px) {
+  .todo-form-width {
+    max-width: 500px;
+  }
+}
