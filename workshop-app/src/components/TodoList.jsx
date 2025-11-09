@@ -57,7 +57,7 @@ export default function TodoList() {
             <div className="d-flex align-items-center flex-wrap gap-2 pt-2">
               <span className="d-inline-flex align-items-center gap-2 small text-muted">
                 <i className="bi bi-calendar3"></i>
-                <span className="due-list-element">Due: </span>
+                <span className="due-list-element">Due: 2025-11-09 </span>
               </span>
               <span className="assign-list-element badge text-bg-info">
                 Name
