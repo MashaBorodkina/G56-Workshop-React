@@ -1,4 +1,4 @@
-import "./TaskSearch.css";
+import "./Custom.css";
 
 export default function TasksSearch() {
   return (
