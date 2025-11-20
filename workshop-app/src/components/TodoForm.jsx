@@ -15,15 +15,19 @@ export default function TodoForm({onAddTask}) {
     const [dueDate, setDueDate] = useState("");
     const [assign, setAssign] = useState("");
 
-    function handleAttachmentChange(e) {
-        const files = e.target.files;
-        const count = files ? files.length : 0;
-        setAttachmentCount(count);
-    }
-    function handleAddAttachment(e) {
+        function handleAddAttachment(e) {
         const files = e.target.files;
         const newFiles = files ? Array.from(files) : [];
+        const count = newFiles ? newFiles.length : 0;
+
         setAttachments((prev) => [...prev, ...newFiles]);
+        setAttachmentCount(count);
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const newTask = {title, description, dueDate, assign, attachmentsCount};
+        onAddTask(newTask);
     }
 
   return (
@@ -154,8 +158,9 @@ export default function TodoForm({onAddTask}) {
       <div className="add-todo-btn-wrapper text-end">
         <button
           id="add-todo"
-          type="button"
+          type="submit"
           className="btn btn-primary rounded-1 font-size"
+          onClick={handleSubmit}
         >
           + Add Todo
         </button>
