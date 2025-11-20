@@ -2,7 +2,7 @@ import "./Custom.css";
 
 export default function TodoFilter() {
   return (
-    <form className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-filter-width">
+    <form className="mb-4 mt-3 ms-md-5 mx-auto container-md todo-filter-width">
       <div
         id="todo-list-container"
         className="bg-white rounded-1 border border-1"
