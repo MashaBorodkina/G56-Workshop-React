@@ -3,9 +3,9 @@ import "./Custom.css";
 export default function TasksSearch() {
   return (
     <>
-      <div className="d-flex align-items-center mt-1 ms-sm-1">
+      <div className="d-flex align-items-center mt-1 ms-md-5 ms-sm-1">
         <h3 className="">Tasks</h3>
-        <div className="input-group align-items-cente ms-3 ms-md-auto task-search-width">
+        <div className="input-group ms-md-5 task-search-width">
           <label htmlFor="task-search" className="visually-hidden">
             Search Tasks
           </label>
