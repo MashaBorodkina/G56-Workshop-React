@@ -7,10 +7,7 @@ const Menu = [
 
 export default function Sidebar() {
   return (
-    <aside
-      className="bg-secondary text-white p-4 d-flex flex-column max-md-vh-100"
-      style={{ width: "300px" }}
-    >
+    <aside className="bg-secondary text-white p-4 d-flex flex-column sidebar-width">
       {/* Logo Section */}
       <a href="#" className="d-flex align-items-start ps-1">
         <img
