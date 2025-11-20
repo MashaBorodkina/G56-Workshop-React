@@ -9,20 +9,14 @@ export default function ContentPage() {
     const [tasks, setTasks] = useState([]);
 
     function addTask(newTask) {
-        const title = (newTask.title ?? "").trim().toLowerCase();
-        const description = (newTask.description ?? "").trim().toLowerCase();
-        const date = newTask.date.toISOString().split("T")[0];
-        const assign = newTask.assign.trim().toLowerCase();
-        const attachments = newTask.attachmentsCount;
-
+        setTasks((prevTasks) => [...prevTasks, newTask]);
     }
-
   return (
     <>
       <TasksSearch />
-      <TodoForm />
+      <TodoForm onAddTask={addTask}/>
       <TodoFilter />
-      <TodoList />
+      <TodoList tasks={tasks}/>
     </>
   );
 }
