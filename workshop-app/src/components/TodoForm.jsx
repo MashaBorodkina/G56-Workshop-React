@@ -1,4 +1,5 @@
 import "./Custom.css";
+import {useState} from "react";
 
 const People = [
   { id: 1, name: "Alice" },
@@ -6,7 +7,25 @@ const People = [
   { id: 3, name: "Charlie" },
 ];
 
-export default function TodoForm() {
+export default function TodoForm({onAddTask}) {
+    const [attachmentsCount, setAttachmentCount] = useState(0);
+    const [attachments, setAttachments] = useState([]);
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [dueDate, setDueDate] = useState("");
+    const [assign, setAssign] = useState("");
+
+    function handleAttachmentChange(e) {
+        const files = e.target.files;
+        const count = files ? files.length : 0;
+        setAttachmentCount(count);
+    }
+    function handleAddAttachment(e) {
+        const files = e.target.files;
+        const newFiles = files ? Array.from(files) : [];
+        setAttachments((prev) => [...prev, ...newFiles]);
+    }
+
   return (
     <form
       id="form-container"
@@ -21,6 +40,9 @@ export default function TodoForm() {
           name="title"
           type="text"
           className="form-control rounded-1"
+          required
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
         />
       </div>
 
@@ -33,6 +55,9 @@ export default function TodoForm() {
           name="description"
           className="form-control rounded-1"
           rows="3"
+          required
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
         ></textarea>
       </div>
 
@@ -48,6 +73,8 @@ export default function TodoForm() {
               name="dueDate"
               className="date-time-picker form-control rounded-1"
               required
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
             />
           </div>
         </div>
@@ -61,6 +88,9 @@ export default function TodoForm() {
             name="assign"
             className="form-select rounded-1"
             defaultValue=""
+            value={assign}
+            onChange={(e) => setAssign(e.target.value)}
+            required
           >
             <option value="" disabled>
               --Select Person (Optional)--
@@ -87,7 +117,11 @@ export default function TodoForm() {
           >
             <i className="bi bi-paperclip me-2"></i>Choose Files
           </label>
-          <input id="attachments" type="file" className="d-none" multiple />
+          <input id="attachments"
+                 type="file"
+                 className="d-none"
+                 multiple
+                 onChange={handleAddAttachment}/>
 
           <div
             id="files-status"
@@ -106,7 +140,15 @@ export default function TodoForm() {
         </div>
       </div>
       <div className="row my-3 mx-0">
-        <input type="text" className="form-control rounded-1" />
+        <input
+          id="list-attachment"
+          name="attachListField"
+          className="form-control rounded-1"
+          type="text"
+          aria-label="Attachment list"
+          value={attachments.map((newFile) => newFile.name).join(",")}
+          readOnly={!(attachments.length > 0)}
+        />
       </div>
 
       <div className="add-todo-btn-wrapper text-end">
