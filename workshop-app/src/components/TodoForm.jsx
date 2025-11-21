@@ -14,20 +14,56 @@ export default function TodoForm({onAddTask}) {
     const [description, setDescription] = useState("");
     const [dueDate, setDueDate] = useState("");
     const [assign, setAssign] = useState("");
+    const [errors, setErrors] = useState({});
+    const [chosenFile, setChosenFile] = useState("No file chosen")
 
-        function handleAddAttachment(e) {
+     function handleAddAttachment(e) {
         const files = e.target.files;
         const newFiles = files ? Array.from(files) : [];
         const count = newFiles ? newFiles.length : 0;
 
+        (files.length > 0 ? setChosenFile(files[0].name):"No file chosen")
         setAttachments((prev) => [...prev, ...newFiles]);
-        setAttachmentCount(count);
+        setAttachmentCount((prev) => prev + newFiles.length);
+
+    }
+
+    function handleClearAttachments(e) {
+        setAttachments([]);
+        setAttachmentCount(0);
+        setChosenFile("No file chosen");
     }
 
     function handleSubmit(e) {
+        const today = new Date().toISOString().split("T")[0];
         e.preventDefault();
         const newTask = {title, description, dueDate, assign, attachmentsCount};
-        onAddTask(newTask);
+        const validationErrors = {}
+        if(title.trim() === ""){
+            validationErrors.title = "Title is required"}
+        if(description.trim() === "") {
+            validationErrors.description = "Description is required"}
+        if(assign.trim() === "") {
+            validationErrors.assign = "Assign is required"}
+        if(dueDate.trim() === "") {
+            validationErrors.dueDate = "Due date is required"}
+        if(dueDate !== "" && dueDate < today) {
+            validationErrors.dueDate = "Future date required"}
+        if(Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            return;
+            }else{
+                setErrors({})
+                onAddTask(newTask);
+                setTitle("");
+                setDescription("");
+                setDueDate("");
+                setAssign("");
+                setAttachments([]);
+                setAttachmentCount(0);
+                setChosenFile("No file chosen")
+                }
+
     }
 
   return (
@@ -36,9 +72,12 @@ export default function TodoForm({onAddTask}) {
       className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-form-width"
     >
       <div className="title-row my-1 mx-0">
-        <label htmlFor="title" className="form-label">
+        <div className="d-flex justify-content-between align-items-center">
+        <label htmlFor="title" className="form-label mb-0">
           Title
         </label>
+        {errors.title && <div className="text-danger small">{errors.title}</div>}
+        </div>
         <input
           id="title"
           name="title"
@@ -46,14 +85,16 @@ export default function TodoForm({onAddTask}) {
           className="form-control rounded-1"
           required
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
+          onChange={(e) => setTitle(e.target.value)}/>
       </div>
 
       <div className="description-row my-1 mx-0">
+        <div className="d-flex justify-content-between align-items-center">
         <label htmlFor="description" className="form-label">
           Description
         </label>
+        {errors.description && <div className="text-danger small">{errors.description}</div>}
+                </div>
         <textarea
           id="description"
           name="description"
@@ -67,9 +108,12 @@ export default function TodoForm({onAddTask}) {
 
       <div className="row">
         <div className="col-md-6">
+          <div className="d-flex justify-content-between align-items-center">
           <label htmlFor="due-date" className="form-label">
             Due Date
           </label>
+          {errors.dueDate && <div className="text-danger small">{errors.dueDate}</div>}
+                          </div>
           <div className="input-group">
             <input
               type="datetime-local"
@@ -84,9 +128,12 @@ export default function TodoForm({onAddTask}) {
         </div>
 
         <div className="col-md-6">
+            <div className="d-flex justify-content-between align-items-center">
           <label htmlFor="assign" className="form-label">
             Assign To
           </label>
+          {errors.assign && <div className="text-danger small">{errors.assign}</div>}
+                                    </div>
           <select
             id="assign"
             name="assign"
@@ -132,13 +179,14 @@ export default function TodoForm({onAddTask}) {
             className="form-control d-flex align-items-center gap-2 p-0 rounded-1"
           >
             <span className="flex-grow-1 text-muted border-1 m-2 text-truncate font-size">
-              No file chosen
+              {chosenFile}
             </span>
             <button
               type="button"
               id="files-clear"
               className="btn-close m-2"
               aria-label="Clear selected files"
+              onClick={handleClearAttachments}
             ></button>
           </div>
         </div>
