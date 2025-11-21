@@ -1,6 +1,6 @@
 import "./Custom.css";
 
-export default function TodoList({ tasks }) {
+export default function TodoList({ tasks, onDeleteTask }) {
     return (
     <form className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-filter-width p-2">
 
@@ -47,6 +47,7 @@ export default function TodoList({ tasks }) {
                 style={{ width: "1.55rem", height: "1.55rem" }}
                 aria-label="Delete"
                 type="button"
+                onClick={() => onDeleteTask(index)}
               >
                 <i className="bi bi-trash"></i>
               </button>
