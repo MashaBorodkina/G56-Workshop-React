@@ -1,5 +1,5 @@
 import "./Custom.css";
-import {useState} from "react";
+import {useState, useRef} from "react";
 
 const People = [
   { id: 1, name: "Alice" },
@@ -17,6 +17,8 @@ export default function TodoForm({onAddTask}) {
     const [errors, setErrors] = useState({});
     const [chosenFile, setChosenFile] = useState("No file chosen")
 
+    const fileInputRef = useRef(null);
+
      function handleAddAttachment(e) {
         const files = e.target.files;
         const newFiles = files ? Array.from(files) : [];
@@ -32,6 +34,10 @@ export default function TodoForm({onAddTask}) {
         setAttachments([]);
         setAttachmentCount(0);
         setChosenFile("No file chosen");
+
+        if(fileInputRef.current){
+            fileInputRef.current.value="";
+            }
     }
 
     function handleSubmit(e) {
@@ -172,7 +178,8 @@ export default function TodoForm({onAddTask}) {
                  type="file"
                  className="d-none"
                  multiple
-                 onChange={handleAddAttachment}/>
+                 onChange={handleAddAttachment}
+                 ref={fileInputRef}/>
 
           <div
             id="files-status"
