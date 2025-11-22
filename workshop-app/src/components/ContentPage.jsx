@@ -13,6 +13,7 @@ export default function ContentPage() {
            ...newTask,
            completed: false,
            createdAt: new Date().toISOString(),
+           isEditing: false,
         };
     setTasks((prevTasks) => [...prevTasks, taskWithCompleted]);
    }
@@ -28,12 +29,22 @@ export default function ContentPage() {
        setTasks((prevTasks) => prevTasks.filter((_, i) => i !==index));
    }
 
+   function toggleEditing(index) {
+       setTasks((prevTasks) =>
+       prevTasks.map((task, i) =>
+       i===index ? {...tsk, isEditing: !task.isEditing} : task)
+       );
+   }
+
   return (
     <>
       <TasksSearch />
       <TodoForm onAddTask={addTask}/>
       <TodoFilter />
-      <TodoList tasks={tasks} onDeleteTask={deleteTask} onToggleCompleted={toggleTaskCompleted}/>
+      <TodoList tasks={tasks}
+       onDeleteTask={deleteTask}
+       onToggleCompleted={toggleTaskCompleted}
+       onToggleEditing={toggleEditing}/>
     </>
   );
 }

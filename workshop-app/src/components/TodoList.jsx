@@ -1,6 +1,6 @@
 import "./Custom.css";
 
-export default function TodoList({ tasks, onDeleteTask, onToggleCompleted }) {
+export default function TodoList({ tasks, onDeleteTask, onToggleCompleted, onToggleEditing }) {
     return (
     <form className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-filter-width p-2">
 
@@ -39,6 +39,7 @@ export default function TodoList({ tasks, onDeleteTask, onToggleCompleted }) {
                 style={{ width: "1.55rem", height: "1.55rem" }}
                 aria-label="Edit"
                 type="button"
+                onClick={() => onToggleEditing(index)}
               >
                 <i className="bi bi-pencil"></i>
               </button>
