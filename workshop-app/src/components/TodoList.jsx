@@ -1,11 +1,11 @@
 import "./Custom.css";
 
-export default function TodoList({ tasks, onDeleteTask }) {
+export default function TodoList({ tasks, onDeleteTask, onToggleCompleted }) {
     return (
     <form className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-filter-width p-2">
 
         {tasks.map((task, index) => (
-      <div key={index} id="list-element" className="border border-1 rounded-1 p-2">
+      <div key={index} id="list-element" className={`border border-1 rounded-1 p-2 ${task.completed ? "bg-primary bg-opacity-10":""}`}>
         <div className="d-flex pe-0 align-items-center">
           <h6 className="title-list-element fw-semibold mb-1 fs-6 py-1">
               {task.title}
@@ -15,10 +15,10 @@ export default function TodoList({ tasks, onDeleteTask }) {
               id="created-data"
               className="created-list-element ms-auto text-muted font-size-ExToDo"
             >
-              Created:{" "}
+              Created: {new Date(task.createdAt).toLocaleString()}
             </span>
-
             <div
+
               className="btn-group mt-0 mt-sm-0"
               role="group"
               aria-label="Actions"
@@ -29,6 +29,7 @@ export default function TodoList({ tasks, onDeleteTask }) {
                 style={{ width: "1.55rem", height: "1.55rem" }}
                 aria-label="Mark done"
                 type="button"
+                onClick={() => onToggleCompleted(index)}
               >
                 <i className="bi bi-check2"></i>
               </button>
@@ -73,6 +74,12 @@ export default function TodoList({ tasks, onDeleteTask }) {
               >
                 {task.attachmentsCount > 0 ? `${task.attachmentsCount} attachments`:"No Attachments"}
               </span>
+              {task.completed && (
+              <span className="done-list-element badge text-bg-info disabled">
+                  Done
+                  </span>
+                  )
+                  }
             </div>
           </div>
         </div>
