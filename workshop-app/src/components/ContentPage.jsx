@@ -32,7 +32,14 @@ export default function ContentPage() {
    function toggleEditing(index) {
        setTasks((prevTasks) =>
        prevTasks.map((task, i) =>
-       i===index ? {...tsk, isEditing: !task.isEditing} : task)
+       i===index ? {...task, isEditing: !task.isEditing} : task)
+       );
+   }
+
+   function updateTask(index, updatedFields) {
+       setTasks((prevTasks) =>
+       prevTasks.map((task, i) =>
+       i===index ? {...task, isEditing: !task.isEditing}: task)
        );
    }
 
