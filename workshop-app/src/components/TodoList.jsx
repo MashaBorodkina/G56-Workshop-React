@@ -109,7 +109,7 @@ export default function TodoList({ tasks, onDeleteTask, onToggleCompleted, onTog
             <div className="d-flex align-items-center flex-wrap gap-2 pt-2">
                 {task.isEditing ? (<input
                 className="form-control form-control-sm"
-                value={new Date(editDueDate).toLocaleString()|| task.dueDate}
+                value={editDueDate|| task.dueDate}
                 onChange={e => setEditDueDate(e.target.value)}/>
                     ) : (<span className="d-inline-flex align-items-center gap-2 small text-muted">
                 <i className="bi bi-calendar3"></i>
