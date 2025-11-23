@@ -1,11 +1,7 @@
 import "./Custom.css";
 import {useState, useRef} from "react";
+import { People } from "../data/peopleData.js"
 
-const People = [
-  { id: 1, name: "Alice" },
-  { id: 2, name: "Bob" },
-  { id: 3, name: "Charlie" },
-];
 
 export default function TodoForm({onAddTask}) {
     const [attachmentsCount, setAttachmentCount] = useState(0);
@@ -22,7 +18,6 @@ export default function TodoForm({onAddTask}) {
      function handleAddAttachment(e) {
         const files = e.target.files;
         const newFiles = files ? Array.from(files) : [];
-        const count = newFiles ? newFiles.length : 0;
 
         (files.length > 0 ? setChosenFile(files[0].name):"No file chosen")
         setAttachments((prev) => [...prev, ...newFiles]);
@@ -30,7 +25,7 @@ export default function TodoForm({onAddTask}) {
 
     }
 
-    function handleClearAttachments(e) {
+    function handleClearAttachments() {
         setAttachments([]);
         setAttachmentCount(0);
         setChosenFile("No file chosen");
