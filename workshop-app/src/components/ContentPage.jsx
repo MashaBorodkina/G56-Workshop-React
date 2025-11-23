@@ -7,6 +7,8 @@ import { useState } from "react";
 
 export default function ContentPage() {
     const [tasks, setTasks] = useState([]);
+    const [filterStatus, setFilterStatus] = useState('all');//all /active /done
+    const [sortOrder, setSortOrder] = useState('none');//none /asc /desc
 
    function addTask(newTask) {
        const taskWithCompleted = {
@@ -43,12 +45,30 @@ export default function ContentPage() {
        );
    }
 
+   const filteredTasks = tasks.filter(task => {
+       if(filterStatus === 'active') return !task.completed;
+       if(filterStatus === 'done') return task.completed;
+       return true;
+   })
+
+    const sortedTasks = [...filteredTasks].sort((a, b) => {
+        if(sortOrder === 'asc') return a.dueDate.localeCompare(b.dueDate);
+        if(sortOrder === 'desc') return b.dueDate.localeCompare(a.dueDate);
+        return 0;
+    })
+
   return (
     <>
       <TasksSearch />
       <TodoForm onAddTask={addTask}/>
-      <TodoFilter />
-      <TodoList tasks={tasks}
+      <TodoFilter onChangeFilter={() => {
+          setFilterStatus(prev => prev === 'all' ? 'active' :
+              prev === 'active' ? 'done' : 'all');}}
+                  onChangeSort={() => {
+                      setSortOrder(prev => prev === 'none' ? 'asc' :
+                      prev === 'asc' ? 'desc' : 'none')}} />
+      <TodoList
+       tasks={sortedTasks}
        onDeleteTask={deleteTask}
        onToggleCompleted={toggleTaskCompleted}
        onToggleEditing={toggleEditing}
