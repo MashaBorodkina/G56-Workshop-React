@@ -39,7 +39,7 @@ export default function ContentPage() {
    function updateTask(index, updatedFields) {
        setTasks((prevTasks) =>
        prevTasks.map((task, i) =>
-       i===index ? {...task, isEditing: !task.isEditing}: task)
+       i===index ? {...task, ...updatedFields}: task)
        );
    }
 
@@ -51,7 +51,8 @@ export default function ContentPage() {
       <TodoList tasks={tasks}
        onDeleteTask={deleteTask}
        onToggleCompleted={toggleTaskCompleted}
-       onToggleEditing={toggleEditing}/>
+       onToggleEditing={toggleEditing}
+       onUpdateTask={updateTask}/>
     </>
   );
 }
