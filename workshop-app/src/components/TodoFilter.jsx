@@ -1,6 +1,15 @@
 import "./Custom.css";
 
-export default function TodoFilter() {
+export default function TodoFilter({onChangeFilter, onChangeSort}) {
+
+    function handleFilterClick() {
+        onChangeFilter();
+    }
+
+    function handleSortClick() {
+        onChangeSort();
+    }
+
   return (
     <form className="mb-4 mt-3 ms-md-5 mx-auto container-md todo-filter-width">
       <div
@@ -16,6 +25,7 @@ export default function TodoFilter() {
               className="btn btn-outline-secondary btn-sm p-1"
               style={{ width: "1.55rem", height: "1.55rem" }}
               aria-label="Filter"
+              onClick={handleFilterClick}
             >
               <i className="bi bi-funnel"></i>
             </button>
@@ -25,6 +35,7 @@ export default function TodoFilter() {
               className="btn btn-outline-secondary btn-sm p-1"
               style={{ width: "1.55rem", height: "1.55rem" }}
               aria-label="Sort"
+              onClick={handleSortClick}
             >
               <i className="bi bi-sort-down"></i>
             </button>
