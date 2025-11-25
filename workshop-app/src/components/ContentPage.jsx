@@ -61,7 +61,10 @@ export default function ContentPage() {
     <>
       <TasksSearch />
       <TodoForm onAddTask={addTask}/>
-      <TodoFilter onChangeFilter={() => {
+      <TodoFilter
+          filterStatus={filterStatus}
+          sortOrder={sortOrder}
+          onChangeFilter={() => {
           setFilterStatus(prev => prev === 'all' ? 'active' :
               prev === 'active' ? 'done' : 'all');}}
                   onChangeSort={() => {
