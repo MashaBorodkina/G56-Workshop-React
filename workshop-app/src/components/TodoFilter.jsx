@@ -1,6 +1,6 @@
 import "./Custom.css";
 
-export default function TodoFilter({onChangeFilter, onChangeSort}) {
+export default function TodoFilter({filterStatus, sortOrder, onChangeFilter, onChangeSort}) {
 
     function handleFilterClick() {
         onChangeFilter();
@@ -29,6 +29,9 @@ export default function TodoFilter({onChangeFilter, onChangeSort}) {
             >
               <i className="bi bi-funnel"></i>
             </button>
+              <span className=" ms-2 badge text-bg-light">
+                  {filterStatus === 'active' ? 'Active' : filterStatus === 'done' ? 'Done' : 'All'}
+              </span>
             {/* Sort Button */}
             <button
               type="button"
@@ -39,6 +42,9 @@ export default function TodoFilter({onChangeFilter, onChangeSort}) {
             >
               <i className="bi bi-sort-down"></i>
             </button>
+              <span className="ms-2 badge text-bg-light">
+                  {sortOrder === 'none' ? 'No sort' : sortOrder === 'asc' ? '↑' : '↓'}
+              </span>
           </div>
         </div>
       </div>
