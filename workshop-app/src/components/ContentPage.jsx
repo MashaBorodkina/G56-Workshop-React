@@ -10,7 +10,7 @@ export default function ContentPage() {
     const [filterStatus, setFilterStatus] = useState('all');//all /active /done
     const [sortOrder, setSortOrder] = useState('none');//none /asc /desc
 
-   function addTask(newTask) {
+    function addTask(newTask) {
        const taskWithCompleted = {
            ...newTask,
            completed: false,
@@ -59,7 +59,7 @@ export default function ContentPage() {
 
   return (
     <>
-      <TasksSearch />
+
       <TodoForm onAddTask={addTask}/>
       <TodoFilter
           filterStatus={filterStatus}
