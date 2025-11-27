@@ -70,7 +70,7 @@ export default function TodoForm({onAddTask}) {
   return (
     <form
       id="form-container"
-      className="ms-md-5 me-5 mb-4 mt-3 mx-md-auto container-md todo-form-width"
+      className="container-md todo-form-width"
     >
       <div className="title-row my-1 mx-0">
         <div className="d-flex justify-content-between align-items-center">
